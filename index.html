@@ -3,127 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zentrocloud — High-Performance Minecraft & VPS Hosting</title>
+  <title>Zentrocloud — Minecraft & VPS Hosting</title>
   <link rel="icon" href="logo.png" onerror="this.href='logo.webp'">
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="aurora" aria-hidden="true"></div>
-  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
   <div id="snow" aria-hidden="true"></div>
 
-  <header class="glass-nav">
-    <a class="brand" href="#">
-      <img src="logo.png" onerror="this.onerror=null;this.src='logo.webp'" alt="Zentrocloud">
-      <span>Zentrocloud</span>
-    </a>
-    <button id="menu" type="button" aria-label="Menu">☰</button>
-    <nav>
-      <a href="#plans">Plans</a>
-      <a href="#features">Features</a>
-      <a href="#demo">Panel</a>
-      <a href="#faq">FAQ</a>
-      <a id="adminLink" href="/admin" class="nav-admin" hidden>Admin Panel</a>
-      <button id="myOrdersBtn" type="button" class="nav-btn" hidden>My Orders</button>
-      <button id="authBtn" type="button" class="btn main">Sign in</button>
-    </nav>
+  <header class="nav-wrap">
+    <div class="nav-bar">
+      <a class="brand" href="#">
+        <img src="logo.png" onerror="this.onerror=null;this.src='logo.webp'" alt="Zentrocloud">
+        <span>zentrocloud</span>
+      </a>
+      <button id="menu" type="button" aria-label="Menu">Menu</button>
+      <nav>
+        <a href="#plans">Plans</a>
+        <a href="#stack">Stack</a>
+        <a href="#demo">Console</a>
+        <a href="#faq">FAQ</a>
+        <a id="adminLink" href="/admin" class="nav-admin" hidden>Admin</a>
+        <button id="myOrdersBtn" type="button" class="btn-ghost" hidden>My Orders</button>
+        <button id="authBtn" type="button" class="btn-primary">Sign in</button>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-copy">
-        <p class="pill"><span class="live-dot"></span> Indian Ryzen 9 &amp; EPYC Nodes</p>
-        <h1>Next-Gen Hosting <span>Built for Speed</span></h1>
-        <p class="lead">Low-latency Minecraft servers, Intel/AMD VPS nodes, and custom resource setups backed by NVMe storage, DDoS mitigation, and 99.99% uptime.</p>
-        <div class="hero-meta">
-          <div class="from">Starting at <b>₹25</b><span>/mo</span></div>
-          <div class="from">Network <b>1 Gbps+</b></div>
-        </div>
-        <div class="cta">
-          <a class="btn main" href="#plans">Explore Plans →</a>
-          <button type="button" class="btn" id="customReqBtn">Custom Request</button>
+      <div class="hero-left">
+        <div class="badge"><span class="dot-live"></span> India nodes online · Ryzen 9 &amp; EPYC</div>
+        <h1>Fast servers.<br><span class="accent">Zero clutter.</span></h1>
+        <p class="lead">Minecraft servers and dedicated-IP VPS nodes on NVMe storage with always-on DDoS protection. Built to stay quick and simple.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#plans">View plans →</a>
+          <button type="button" class="btn-ghost" id="customReqBtn">Custom request</button>
         </div>
       </div>
-      <div class="hero-art">
-        <img src="scene.png" onerror="this.onerror=null;this.src='scene.svg'" alt="Zentrocloud server scene" class="scene">
+      <div class="hero-right bento-card">
+        <div class="mono-label">// quick_specs</div>
+        <div class="spec-grid">
+          <div class="spec-cell"><span class="mono-k">uptime</span><b>99.99%</b></div>
+          <div class="spec-cell"><span class="mono-k">storage</span><b>NVMe Gen4</b></div>
+          <div class="spec-cell"><span class="mono-k">starting</span><b>₹25/mo</b></div>
+          <div class="spec-cell"><span class="mono-k">network</span><b>1 Gbps+</b></div>
+        </div>
+        <div class="hero-art-mini">
+          <img src="scene.png" onerror="this.onerror=null;this.src='scene.svg'" alt="Server node">
+        </div>
       </div>
     </section>
 
-    <section class="stats glass">
-      <div><b>99.99%</b><span>Uptime Target</span></div>
-      <div><b>NVMe</b><span>Gen4 Storage</span></div>
-      <div><b>DDoS</b><span>Always-On Shield</span></div>
-      <div><b>24/7</b><span>Discord Support</span></div>
-    </section>
-
-    <section id="features">
+    <section id="stack">
       <div class="sec-head">
-        <h2>Hosting Infrastructure</h2>
-        <p>Engineered for survival communities, game networks, and dedicated VPS workloads.</p>
+        <span class="mono-label">01 / infrastructure</span>
+        <h2>What you get</h2>
       </div>
-      <div class="why">
-        <article class="glass card-soft tilt">
-          <h3>Minecraft Hosting</h3>
-          <p>Java &amp; Bedrock on AMD Ryzen 9 with instant panel access from ₹25/month.</p>
+      <div class="bento-grid">
+        <article class="bento-card tilt">
+          <span class="mono-tag">minecraft</span>
+          <h3>AMD Ryzen 9</h3>
+          <p>Java &amp; Bedrock hosting in India starting at ₹25/month with instant panel access.</p>
         </article>
-        <article class="glass card-soft tilt">
-          <h3>Intel VPS</h3>
-          <p>Intel Platinum 8269CY instances with dedicated IPv4 starting at ₹150/month.</p>
+        <article class="bento-card tilt">
+          <span class="mono-tag">intel vps</span>
+          <h3>Platinum 8269CY</h3>
+          <p>Reliable VPS nodes with 1 dedicated IPv4 starting at ₹150/month.</p>
         </article>
-        <article class="glass card-soft tilt">
-          <h3>AMD VPS</h3>
-          <p>AMD EPYC 9 series performance with dedicated IPv4 starting at ₹200/month.</p>
+        <article class="bento-card tilt">
+          <span class="mono-tag">amd vps</span>
+          <h3>EPYC 9 Series</h3>
+          <p>High-core-count compute with 1 dedicated IPv4 starting at ₹200/month.</p>
         </article>
-        <article class="glass card-soft tilt">
-          <h3>Custom Allocations</h3>
-          <p>Need custom RAM, CPU, or modpack setup? Submit a signed-in request directly.</p>
+        <article class="bento-card tilt">
+          <span class="mono-tag">custom</span>
+          <h3>Tailored setups</h3>
+          <p>Need custom RAM, CPU, or modpacks? Send a request straight from your account.</p>
         </article>
       </div>
     </section>
 
     <section id="plans">
       <div class="sec-head">
-        <h2>Transparent Pricing</h2>
-        <p id="note">Select a category and click Buy to checkout with UPI.</p>
+        <span class="mono-label">02 / pricing</span>
+        <h2>Plans</h2>
+        <p id="note" class="muted">Pick a category and order directly with UPI or Discord.</p>
       </div>
-      <div id="tabs"></div>
-      <div id="grid"></div>
+      <div id="tabs" class="tabs"></div>
+      <div id="grid" class="plans-grid"></div>
     </section>
 
     <section id="gallery" hidden>
-      <div class="sec-head"><h2>Server Gallery</h2></div>
-      <div class="why" id="shots"></div>
+      <div class="sec-head">
+        <span class="mono-label">03 / gallery</span>
+        <h2>Screenshots</h2>
+      </div>
+      <div class="bento-grid" id="shots"></div>
     </section>
 
     <section id="demo">
       <div class="sec-head">
-        <h2>Panel Preview</h2>
-        <p>Interactive console simulation for testing commands and resource meters.</p>
+        <span class="mono-label">04 / preview</span>
+        <h2>Console demo</h2>
       </div>
-      <div class="panel glass">
-        <div class="bar">
-          <span><i id="dot"></i> <b>survival-smp</b> <span id="state">Offline</span></span>
-          <span>
-            <button type="button" data-a="start">Start</button>
-            <button type="button" data-a="restart">Restart</button>
-            <button type="button" data-a="stop">Stop</button>
-          </span>
+      <div class="bento-card panel-box">
+        <div class="panel-top">
+          <div class="panel-status"><i id="dot"></i> <b>survival-smp</b> <span id="state" class="mono-tag">Offline</span></div>
+          <div class="panel-actions">
+            <button type="button" data-a="start" class="btn-sm">Start</button>
+            <button type="button" data-a="restart" class="btn-sm">Restart</button>
+            <button type="button" data-a="stop" class="btn-sm">Stop</button>
+          </div>
         </div>
         <div class="meters">
-          <div>CPU <b id="cpu">0%</b></div>
-          <div>Memory <b id="ram">0 GB</b></div>
-          <div>Disk <b>2.1 GB</b></div>
+          <div><span class="mono-k">cpu</span><b id="cpu">0%</b></div>
+          <div><span class="mono-k">ram</span><b id="ram">0 GB</b></div>
+          <div><span class="mono-k">disk</span><b>2.1 GB</b></div>
         </div>
         <div class="views">
-          <button type="button" data-v="console" class="on">Console</button>
-          <button type="button" data-v="files">Files</button>
+          <button type="button" data-v="console" class="btn-sm on">Console</button>
+          <button type="button" data-v="files" class="btn-sm">Files</button>
         </div>
         <div id="console">
           <pre id="log">Press Start to boot the server.</pre>
           <input id="cmd" placeholder="Type help, list or say hello" aria-label="Command">
         </div>
-        <ul id="files" hidden>
+        <ul id="files" class="file-list" hidden>
           <li>📁 plugins</li>
           <li>📁 world</li>
           <li>📄 server.properties</li>
@@ -134,65 +142,70 @@
     </section>
 
     <section id="faq">
-      <div class="sec-head"><h2>FAQ</h2></div>
-      <details class="glass">
-        <summary>Do I need an account to order or submit a request?</summary>
-        <p>Yes. Sign in or create an account with any email address to submit orders and track their status.</p>
-      </details>
-      <details class="glass">
-        <summary>Which Minecraft plan should I pick?</summary>
-        <p>Small friend groups usually start with 2–4 GB. Plugin servers often pick 6–8 GB, and heavy modpacks typically use 12 GB or more.</p>
-      </details>
-      <details class="glass">
-        <summary>Do you support both Java and Bedrock?</summary>
-        <p>Yes, both Minecraft Java and Bedrock editions are supported.</p>
-      </details>
-      <details class="glass">
-        <summary>Can I add extra IPv4 addresses to a VPS?</summary>
-        <p>Yes, extra IPv4 addresses are available for ₹180.</p>
-      </details>
+      <div class="sec-head">
+        <span class="mono-label">05 / faq</span>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="bento-card">
+          <summary>Do I need an account to order?</summary>
+          <p>Yes. Sign in or create an account with any email to place orders and track their status.</p>
+        </details>
+        <details class="bento-card">
+          <summary>Which Minecraft plan should I pick?</summary>
+          <p>Small friend groups usually start with 2–4 GB. Plugin servers pick 6–8 GB, and heavy modpacks use 12 GB or more.</p>
+        </details>
+        <details class="bento-card">
+          <summary>Do you support Java and Bedrock?</summary>
+          <p>Yes, both Minecraft Java and Bedrock editions are supported.</p>
+        </details>
+        <details class="bento-card">
+          <summary>Can I add extra IPv4 addresses to a VPS?</summary>
+          <p>Yes, extra IPv4 addresses are available for ₹180.</p>
+        </details>
+      </div>
     </section>
   </main>
 
-  <dialog id="authDialog" class="glass dialog-box">
-    <h3 id="authTitle">Sign in to Zentrocloud</h3>
-    <p class="muted" id="authSub">Sign in or create an account to continue.</p>
+  <dialog id="authDialog" class="bento-card modal-box">
+    <h3 id="authTitle">Sign in</h3>
+    <p class="muted" id="authSub">Use any email to sign in or create an account.</p>
     <div class="auth-tabs">
-      <button type="button" id="tabLogin" class="on">Sign in</button>
-      <button type="button" id="tabSignup">Sign up</button>
+      <button type="button" id="tabLogin" class="btn-sm on">Sign in</button>
+      <button type="button" id="tabSignup" class="btn-sm">Sign up</button>
     </div>
-    <form id="authForm" class="box">
+    <form id="authForm" class="form-stack">
       <input id="authName" name="name" placeholder="Full name" hidden>
       <input name="email" type="email" placeholder="Email address" required>
       <input name="password" type="password" placeholder="Password" required>
-      <button type="submit" class="btn main" id="authSubmit">Sign in</button>
+      <button type="submit" class="btn-primary" id="authSubmit">Sign in</button>
     </form>
-    <p id="authMsg" role="status"></p>
-    <button type="button" class="btn ghost" data-close-dialog="authDialog">Close</button>
+    <p id="authMsg" class="status-msg" role="status"></p>
+    <button type="button" class="btn-ghost full" data-close-dialog="authDialog">Close</button>
   </dialog>
 
-  <dialog id="checkout" class="glass dialog-box">
+  <dialog id="checkout" class="bento-card modal-box">
     <h3>Order <span id="what"></span></h3>
-    <img id="qr" alt="UPI payment QR" width="200" hidden>
+    <img id="qr" alt="UPI payment QR" width="190" hidden>
     <p id="upi" class="muted"></p>
-    <form id="order" class="box">
+    <form id="order" class="form-stack">
       <input name="discord" placeholder="Discord username" required>
       <input name="utr" id="utrInput" placeholder="UPI reference number" required>
       <textarea name="notes" rows="2" placeholder="Optional notes or custom specs"></textarea>
-      <button type="submit" class="btn main">Submit order</button>
+      <button type="submit" class="btn-primary">Submit order</button>
     </form>
-    <p id="result" role="status"></p>
-    <button type="button" class="btn ghost" data-close-dialog="checkout">Close</button>
+    <p id="result" class="status-msg" role="status"></p>
+    <button type="button" class="btn-ghost full" data-close-dialog="checkout">Close</button>
   </dialog>
 
-  <dialog id="ordersDialog" class="glass dialog-box">
+  <dialog id="ordersDialog" class="bento-card modal-box">
     <h3>My Orders</h3>
     <div id="myOrdersList" class="orders-list"></div>
-    <button type="button" class="btn ghost" data-close-dialog="ordersDialog">Close</button>
+    <button type="button" class="btn-ghost full" data-close-dialog="ordersDialog">Close</button>
   </dialog>
 
-  <a class="float join" aria-label="Join our Discord">💬</a>
-  <footer>© 2026 Zentrocloud.in</footer>
+  <a class="float-dc join" aria-label="Join Discord">Discord</a>
+  <footer>© 2026 zentrocloud.in</footer>
 
   <script src="pricing.js"></script>
   <script src="app.js"></script>

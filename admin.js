@@ -21,7 +21,7 @@ function renderOrders() {
     !q || [o.id, o.discord, o.userEmail, o.plan, o.type, o.utr].some(v => String(v || "").toLowerCase().includes(q))
   );
   $("#list").innerHTML = rows.length ? rows.map(o => `
-    <div class="glass box">
+    <div class="card box">
       <b>${esc(o.id)} — ${esc(o.type)} ${esc(o.plan)} ${o.price ? "(₹" + o.price + ")" : "(Custom)"}</b>
       <span class="muted">Account: ${esc(o.userEmail || "-")} | Discord: ${esc(o.discord)} | Ref: ${esc(o.utr)}</span>
       ${o.notes ? `<span class="muted">Notes: ${esc(o.notes)}</span>` : ""}
@@ -71,13 +71,12 @@ async function load() {
     const s = await api("site"), f = $("#site");
     f.xmas.checked = Boolean(s.xmas);
     f.hero.value = s.hero || "";
-    f.images.value = (s.images || []).join("
-");
+    f.images.value = (s.images || []).join("\n");
   }
   renderOrders();
 
   $("#people").innerHTML = (me.admins || []).map(a => `
-    <div class="glass box">
+    <div class="card box">
       <span>${esc(a.email)} — ${esc((a.perms || []).join(", ") || "no permissions")}</span>
       <button type="button" data-e="${esc(a.email)}" class="ghost">Remove</button>
     </div>`).join("");
@@ -105,8 +104,7 @@ $("#pay").onsubmit = e => { e.preventDefault(); run(async () => {
 }); };
 $("#site").onsubmit = e => { e.preventDefault(); run(async () => {
   const f = e.target;
-  await api("site", { xmas: f.xmas.checked, hero: f.hero.value, images: f.images.value.split("
-") });
+  await api("site", { xmas: f.xmas.checked, hero: f.hero.value, images: f.images.value.split("\n") });
   await load();
   $("#msg").textContent = "Settings saved.";
 }); };

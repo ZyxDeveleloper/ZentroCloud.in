@@ -1,56 +1,50 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 body {
-  font-family: system-ui, -apple-system, sans-serif;
-  color: #eef3ff;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: #f4f4f5;
+  background: #070709;
   min-height: 100vh;
-  background:
-    radial-gradient(700px 500px at 90% 0, rgba(45, 107, 255, 0.34), transparent),
-    radial-gradient(600px 500px at 0 100%, rgba(10, 122, 154, 0.25), transparent),
-    #060a17;
 }
-main { max-width: 980px; margin: auto; padding: 20px 16px 40px; }
-h2 { font-size: 1.35rem; margin: 12px 0; }
-.muted { color: #9fb0d3; font-size: 0.9rem; }
-#msg { color: #8fd8ff; min-height: 22px; margin: 10px 4px; font-weight: 600; }
+main { max-width: 960px; margin: auto; padding: 20px 16px 40px; }
+h2 { font-size: 1.25rem; margin: 12px 0; letter-spacing: -0.02em; }
+.muted { color: #a1a1aa; font-size: 0.88rem; }
+#msg { color: #7dd3fc; min-height: 22px; margin: 10px 4px; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; }
 
-.glass {
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
 }
-.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 18px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
-.brand img { width: 32px; height: 32px; object-fit: contain; border-radius: 8px; }
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; }
+.brand img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; }
 .actions { display: flex; gap: 8px; }
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
-.stat { padding: 16px 18px; }
-.stat b { display: block; font-size: 1.7rem; margin-top: 4px; }
+.stat { padding: 16px; }
+.stat b { display: block; font-size: 1.6rem; margin-top: 4px; }
 
-.box { display: flex; flex-direction: column; gap: 12px; padding: 20px; margin-bottom: 14px; }
-#loginWrap { max-width: 420px; margin: 36px auto; }
-#side { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; margin-bottom: 16px; }
+.box { display: flex; flex-direction: column; gap: 12px; padding: 18px; margin-bottom: 12px; }
+#loginWrap { max-width: 400px; margin: 40px auto; }
+#side { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; margin-bottom: 16px; }
 .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-.row input { max-width: 300px; }
-.checks { display: flex; flex-wrap: wrap; gap: 14px; }
+.row input { max-width: 280px; }
+.checks { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; }
 
 input, select, textarea, button, .btn {
   font: inherit;
-  color: #fff;
+  color: #f4f4f5;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 10px 14px;
-  background: #0b1228;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 9px 12px;
+  background: #0d0d11;
   width: 100%;
   text-decoration: none;
 }
 input[type=checkbox] { width: auto; margin-right: 6px; }
-button, .btn { width: auto; cursor: pointer; background: #2d6bff; border-color: transparent; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
-.btn.ghost, button.ghost { background: transparent; border-color: rgba(255, 255, 255, 0.18); }
-#side button { background: transparent; }
-#side button.on { background: #2d6bff; }
+button, .btn { width: auto; cursor: pointer; background: #fafafa; color: #09090b; border-color: #fafafa; font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; }
+.btn.ghost, button.ghost { background: transparent; color: #f4f4f5; border-color: rgba(255, 255, 255, 0.14); }
+#side button { background: transparent; color: #a1a1aa; border-color: transparent; }
+#side button.on { background: #fafafa; color: #09090b; }
 span { overflow-wrap: anywhere; }

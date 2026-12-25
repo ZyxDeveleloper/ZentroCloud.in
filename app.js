@@ -32,12 +32,12 @@ function renderAuthState() {
   const myOrdersBtn = $("#myOrdersBtn");
   if (currentUser) {
     authBtn.textContent = "Sign out";
-    authBtn.classList.remove("main");
+    authBtn.className = "btn-ghost";
     myOrdersBtn.hidden = false;
     adminLink.hidden = !currentUser.isAdmin;
   } else {
     authBtn.textContent = "Sign in";
-    authBtn.classList.add("main");
+    authBtn.className = "btn-primary";
     myOrdersBtn.hidden = true;
     adminLink.hidden = true;
   }
@@ -63,7 +63,7 @@ function openAuth(mode = "login", message = "") {
   $("#tabSignup").classList.toggle("on", mode === "signup");
   $("#authName").hidden = mode !== "signup";
   $("#authName").required = mode === "signup";
-  $("#authTitle").textContent = mode === "login" ? "Sign in to Zentrocloud" : "Create Account";
+  $("#authTitle").textContent = mode === "login" ? "Sign in" : "Create account";
   $("#authSubmit").textContent = mode === "login" ? "Sign in" : "Create account";
   $("#authMsg").textContent = message;
   openModal($("#authDialog"));
@@ -112,12 +112,13 @@ function show(type) {
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.textContent === type));
   $("#note").textContent = PLANS[type].note;
   $("#grid").innerHTML = PLANS[type].list.map((p, i) => `
-    <article class="glass card tilt ${i === 2 ? "hot" : ""}">
+    <article class="bento-card plan-card tilt ${i === 2 ? "hot" : ""}">
+      <span class="mono-tag">${type.toLowerCase()}</span>
       <h3>${p.name}</h3>
       <p class="price">₹${p.price}<small> /month</small></p>
       <ul>${p.specs.map(s => `<li>${s}</li>`).join("")}</ul>
-      <button type="button" class="btn" data-buy="${p.name}">Buy on website</button>
-      <a class="btn join">Order on Discord</a>
+      <button type="button" class="btn-primary" data-buy="${p.name}">Buy on website</button>
+      <a class="btn-ghost join">Order on Discord</a>
     </article>`).join("");
   links();
 }
@@ -132,45 +133,14 @@ Object.keys(PLANS).forEach(t => {
 });
 show("Minecraft");
 
-// Pointer glow & subtle 3D tilt on cards
-addEventListener("pointermove", e => {
+// Subtle spotlight follow on bento cards
+document.addEventListener("pointermove", e => {
   const c = e.target.closest(".tilt");
   if (!c) return;
   const r = c.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width;
-  const y = (e.clientY - r.top) / r.height;
-  c.style.setProperty("--x", (x * 100) + "%");
-  c.style.setProperty("--y", (y * 100) + "%");
-  c.style.transform = `perspective(760px) rotateX(${(0.5 - y) * 5}deg) rotateY(${(x - 0.5) * 5}deg) translateY(-2px)`;
+  c.style.setProperty("--x", (e.clientX - r.left) + "px");
+  c.style.setProperty("--y", (e.clientY - r.top) + "px");
 });
-addEventListener("pointerout", e => {
-  const c = e.target.closest(".tilt");
-  if (c && !c.contains(e.relatedTarget)) c.style.transform = "";
-});
-
-// Subtle background starfield particles
-const cv = $("#particles"), ctx = cv.getContext("2d");
-const resizeCv = () => { cv.width = innerWidth; cv.height = innerHeight; };
-resizeCv();
-addEventListener("resize", resizeCv);
-const stars = Array.from({ length: 48 }, () => ({
-  x: Math.random(),
-  y: Math.random(),
-  r: 0.7 + Math.random() * 1.4,
-  v: 0.00012 + Math.random() * 0.00022
-}));
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-(function loop() {
-  ctx.clearRect(0, 0, cv.width, cv.height);
-  ctx.fillStyle = "rgba(148, 214, 255, 0.35)";
-  for (const s of stars) {
-    s.y = (s.y - s.v + 1) % 1;
-    ctx.beginPath();
-    ctx.arc(s.x * cv.width, s.y * cv.height, s.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  if (!reduceMotion) requestAnimationFrame(loop);
-})();
 
 async function openCheckout(type, plan, isCustom = false) {
   if (!currentUser) {
@@ -216,8 +186,7 @@ $("#order").onsubmit = async e => {
 
 // Panel demo
 let on = false, boot = [];
-const log = t => { const l = $("#log"); l.textContent += "
-" + t; l.scrollTop = l.scrollHeight; };
+const log = t => { const l = $("#log"); l.textContent += "\n" + t; l.scrollTop = l.scrollHeight; };
 function state(s) {
   $("#state").textContent = s;
   $("#dot").className = s;
@@ -261,7 +230,7 @@ fetch("/api/site").then(r => r.json()).then(s => {
   if (s.hero) {
     const h = $(".hero");
     h.classList.add("photo");
-    h.style.backgroundImage = `linear-gradient(rgba(4,8,20,0.72),rgba(4,8,20,0.9)),url("${s.hero}")`;
+    h.style.backgroundImage = `linear-gradient(rgba(7,7,9,0.78),rgba(7,7,9,0.92)),url("${s.hero}")`;
   }
   (s.images || []).forEach(u => {
     const i = new Image();
@@ -272,7 +241,7 @@ fetch("/api/site").then(r => r.json()).then(s => {
   $("#gallery").hidden = !(s.images && s.images.length);
 }).catch(() => {});
 
-for (let i = 0; i < 18; i++) {
+for (let i = 0; i < 16; i++) {
   const f = document.createElement("i");
   f.style.cssText = `left:${Math.random() * 100}%;width:${1.5 + Math.random() * 2}px;aspect-ratio:1;animation-duration:${12 + Math.random() * 12}s;animation-delay:-${Math.random() * 20}s`;
   $("#snow").append(f);
