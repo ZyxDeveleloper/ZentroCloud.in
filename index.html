@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zentrocloud: Minecraft and VPS hosting in India</title>
+<link rel="icon" href="logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="glass"><a class="brand" href="#"><img src="logo.webp" alt="">Zentrocloud</a>
+<nav><a href="#plans">Plans</a><a href="#demo">Panel demo</a><a class="join">Discord</a></nav></header>
+<main>
+<section class="hero">
+  <img class="float" src="logo.webp" alt="Zentrocloud logo">
+  <h1>Your server, riding the cloud.</h1>
+  <p>Minecraft and VPS hosting from ₹25 a month.</p>
+  <p><a class="btn main" href="#plans">See plans</a> <a class="btn" href="#demo">Try the panel</a></p>
+</section>
+<section class="stats">
+  <div class="glass"><b>99.99%</b>uptime</div><div class="glass"><b>₹25</b>starting price</div>
+  <div class="glass"><b>64 GB</b>largest plans</div><div class="glass"><b>India</b>Minecraft location</div>
+</section>
+<section id="plans">
+  <h2>Choose your plan</h2>
+  <div id="tabs"></div><p id="note"></p><div id="grid"></div>
+</section>
+<section>
+  <h2>Why Zentrocloud</h2>
+  <div class="why">
+    <article class="glass"><h3>Fast hardware</h3><p>Ryzen 9 for Minecraft, with Intel or EPYC choices for VPS.</p></article>
+    <article class="glass"><h3>Close to your players</h3><p>Our Minecraft servers are in India for low latency.</p></article>
+    <article class="glass"><h3>Your own IP</h3><p>Every VPS comes with one dedicated IPv4.</p></article>
+    <article class="glass"><h3>Order on Discord</h3><p>Open a ticket, pick a plan and our team takes it from there.</p></article>
+  </div>
+</section>
+<section id="demo">
+  <h2>Try the game panel</h2>
+  <p>A Pterodactyl-style demo. Nothing here controls a real server.</p>
+  <div class="panel glass">
+    <div class="bar"><span><i id="dot"></i> <b>survival-smp</b> <span id="state">Offline</span></span>
+      <span><button data-a="start">Start</button><button data-a="restart">Restart</button><button data-a="stop">Stop</button></span></div>
+    <div class="meters"><div>CPU <b id="cpu">0%</b></div><div>Memory <b id="ram">0 GB</b></div><div>Disk <b>2.1 GB</b></div></div>
+    <div class="views"><button data-v="console" class="on">Console</button><button data-v="files">Files</button></div>
+    <div id="console"><pre id="log">Press Start to boot the server.</pre><input id="cmd" placeholder="Type help, list or say hi" aria-label="Command"></div>
+    <ul id="files" hidden><li>📁 plugins</li><li>📁 world</li><li>📄 server.properties</li><li>📄 eula.txt</li><li>📦 server.jar</li></ul>
+  </div>
+</section>
+<section>
+  <h2>Questions</h2>
+  <details class="glass"><summary>How do I order?</summary><p>Open a ticket on our Discord and tell us the plan name.</p></details>
+  <details class="glass"><summary>Do you support Bedrock?</summary><p>Yes, Minecraft Java and Bedrock are both supported.</p></details>
+  <details class="glass"><summary>Can I add another IPv4 to a VPS?</summary><p>Yes, for ₹180. Ask in your ticket.</p></details>
+</section>
+</main>
+<footer>© 2026 Zentrocloud.in</footer>
+<script src="pricing.js"></script><script src="app.js"></script>
+</body>
+</html>
