@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zentrocloud — High-Performance Minecraft, VPS & Soft Hosting</title>
+  <title>Zentrocloud — High-Performance Minecraft & VPS Hosting</title>
   <link rel="icon" href="logo.png" onerror="this.href='logo.webp'">
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
   <div id="snow" aria-hidden="true"></div>
 
   <header class="glass-nav">
@@ -31,20 +33,20 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="pill"><span class="live-dot"></span> Indian Ryzen 9 &amp; EPYC Hosting</p>
+        <p class="pill"><span class="live-dot"></span> Indian Ryzen 9 &amp; EPYC Nodes</p>
         <h1>Next-Gen Hosting <span>Built for Speed</span></h1>
-        <p class="lead">Ultra-low latency Minecraft servers, Intel/AMD VPS nodes, and custom soft-hosting powered by NVMe storage, DDoS protection, and 99.99% uptime.</p>
+        <p class="lead">Low-latency Minecraft servers, Intel/AMD VPS nodes, and custom resource setups backed by NVMe storage, DDoS mitigation, and 99.99% uptime.</p>
         <div class="hero-meta">
           <div class="from">Starting at <b>₹25</b><span>/mo</span></div>
           <div class="from">Network <b>1 Gbps+</b></div>
         </div>
         <div class="cta">
           <a class="btn main" href="#plans">Explore Plans →</a>
-          <button class="btn" id="customReqBtn">Custom / Soft-Host Request</button>
+          <button class="btn" id="customReqBtn">Custom Request</button>
         </div>
       </div>
       <div class="hero-art">
-        <img src="scene.png" onerror="this.onerror=null;this.src='scene.svg'" alt="Zentrocloud voxel server scene" class="scene">
+        <img src="scene.png" onerror="this.onerror=null;this.src='scene.svg'" alt="Zentrocloud server scene" class="scene">
       </div>
     </section>
 
@@ -52,30 +54,30 @@
       <div><b>99.99%</b><span>Uptime Target</span></div>
       <div><b>NVMe</b><span>Gen4 Storage</span></div>
       <div><b>DDoS</b><span>Always-On Shield</span></div>
-      <div><b>24/7</b><span>Discord &amp; Ticket Support</span></div>
+      <div><b>24/7</b><span>Discord Support</span></div>
     </section>
 
     <section id="features">
       <div class="sec-head">
-        <h2>Enterprise-Grade Hosting</h2>
-        <p>Everything you need for smooth SMPs, Discord bots, web apps, and dedicated VPS workloads.</p>
+        <h2>Hosting Infrastructure</h2>
+        <p>Engineered for survival communities, game networks, and dedicated VPS workloads.</p>
       </div>
       <div class="why">
-        <article class="glass card-soft">
+        <article class="glass card-soft tilt">
           <h3>Minecraft Hosting</h3>
-          <p>Java &amp; Bedrock on AMD Ryzen 9 with instant panel setup from ₹25/month.</p>
+          <p>Java &amp; Bedrock on AMD Ryzen 9 with instant panel access from ₹25/month.</p>
         </article>
-        <article class="glass card-soft">
+        <article class="glass card-soft tilt">
           <h3>Intel VPS</h3>
-          <p>Intel Platinum 8269CY nodes with dedicated IPv4 starting at ₹150/month.</p>
+          <p>Intel Platinum 8269CY instances with dedicated IPv4 starting at ₹150/month.</p>
         </article>
-        <article class="glass card-soft">
+        <article class="glass card-soft tilt">
           <h3>AMD VPS</h3>
-          <p>AMD EPYC 9 series power with dedicated IPv4 starting at ₹200/month.</p>
+          <p>AMD EPYC 9 series performance with dedicated IPv4 starting at ₹200/month.</p>
         </article>
-        <article class="glass card-soft">
-          <h3>Custom Soft-Hosting</h3>
-          <p>Need custom resources, Discord bots, or a tailored stack? Send a signed-in request.</p>
+        <article class="glass card-soft tilt">
+          <h3>Custom Allocations</h3>
+          <p>Need custom RAM, CPU, or modpack setup? Submit a signed-in request directly.</p>
         </article>
       </div>
     </section>
@@ -83,21 +85,21 @@
     <section id="plans">
       <div class="sec-head">
         <h2>Transparent Pricing</h2>
-        <p id="note">Compare plans and click Buy to order with UPI or submit a request.</p>
+        <p id="note">Select a category and click Buy to checkout with UPI.</p>
       </div>
       <div id="tabs"></div>
       <div id="grid"></div>
     </section>
 
     <section id="gallery" hidden>
-      <div class="sec-head"><h2>Infrastructure Gallery</h2></div>
+      <div class="sec-head"><h2>Server Gallery</h2></div>
       <div class="why" id="shots"></div>
     </section>
 
     <section id="demo">
       <div class="sec-head">
-        <h2>Interactive Game Panel</h2>
-        <p>Try a Pterodactyl-style console preview before you order.</p>
+        <h2>Panel Preview</h2>
+        <p>Interactive console simulation for testing commands and resource meters.</p>
       </div>
       <div class="panel glass">
         <div class="bar">
@@ -132,14 +134,14 @@
     </section>
 
     <section id="faq">
-      <div class="sec-head"><h2>Frequently Asked Questions</h2></div>
+      <div class="sec-head"><h2>FAQ</h2></div>
       <details class="glass">
         <summary>Do I need an account to order or submit a request?</summary>
-        <p>Yes. Sign in or create a free customer account using any email address so you can track all your orders and requests securely.</p>
+        <p>Yes. Sign in or create an account with any email address to submit orders and track their status.</p>
       </details>
       <details class="glass">
         <summary>Which Minecraft plan should I pick?</summary>
-        <p>For a small group of friends, start with 2–4 GB. For plugins and larger communities, choose 6–8 GB. Heavy modpacks usually need 12 GB or more.</p>
+        <p>Small friend groups usually start with 2–4 GB. Plugin servers often pick 6–8 GB, and heavy modpacks typically use 12 GB or more.</p>
       </details>
       <details class="glass">
         <summary>Do you support both Java and Bedrock?</summary>
@@ -147,14 +149,14 @@
       </details>
       <details class="glass">
         <summary>Can I add extra IPv4 addresses to a VPS?</summary>
-        <p>Yes, additional IPv4 addresses are available for ₹180.</p>
+        <p>Yes, extra IPv4 addresses are available for ₹180.</p>
       </details>
     </section>
   </main>
 
   <dialog id="authDialog" class="glass dialog-box">
     <h3 id="authTitle">Sign in to Zentrocloud</h3>
-    <p class="muted" id="authSub">Customers can use any email. Staff use @zentrocloud.in.</p>
+    <p class="muted" id="authSub">Sign in or create an account to continue.</p>
     <div class="auth-tabs">
       <button type="button" id="tabLogin" class="on">Sign in</button>
       <button type="button" id="tabSignup">Sign up</button>
@@ -176,7 +178,7 @@
     <form id="order" class="box">
       <input name="discord" placeholder="Discord username" required>
       <input name="utr" id="utrInput" placeholder="UPI reference number" required>
-      <textarea name="notes" rows="2" placeholder="Optional notes / server version / custom specs"></textarea>
+      <textarea name="notes" rows="2" placeholder="Optional notes or custom specs"></textarea>
       <button type="submit" class="btn main">Submit order</button>
     </form>
     <p id="result" role="status"></p>
@@ -184,13 +186,13 @@
   </dialog>
 
   <dialog id="ordersDialog" class="glass dialog-box">
-    <h3>My Orders &amp; Requests</h3>
+    <h3>My Orders</h3>
     <div id="myOrdersList" class="orders-list"></div>
     <form method="dialog"><button class="btn ghost">Close</button></form>
   </dialog>
 
   <a class="float join" aria-label="Join our Discord">💬</a>
-  <footer>© 2026 Zentrocloud.in — Premium Hosting &amp; Cloud Infrastructure</footer>
+  <footer>© 2026 Zentrocloud.in</footer>
 
   <script src="pricing.js"></script>
   <script src="app.js"></script>

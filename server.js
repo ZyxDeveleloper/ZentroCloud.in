@@ -66,7 +66,7 @@ const limited = (key, max) => {
 function authenticate(email, password) {
   if (email === EMAIL) {
     if (!PASS || !same(password, PASS)) return null;
-    return { email: EMAIL, role: "superadmin", perms: PERMS, name: "Owner" };
+    return { email: EMAIL, role: "superadmin", perms: PERMS, name: "Admin" };
   }
   const admin = isCompany(email) && db.admins.find(x => x.email === email);
   if (admin && same(hash(password, admin.salt), admin.hash)) {
@@ -83,7 +83,7 @@ function getSession(req) {
   const sid = (req.headers.cookie || "").match(/sid=(\w+)/)?.[1];
   const s = sessions.get(sid);
   if (!s || s.until < Date.now()) return null;
-  if (s.email === EMAIL) return { email: EMAIL, role: "superadmin", perms: PERMS, name: "Owner", sid };
+  if (s.email === EMAIL) return { email: EMAIL, role: "superadmin", perms: PERMS, name: "Admin", sid };
   const admin = db.admins.find(a => a.email === s.email);
   if (admin) return { email: admin.email, role: "admin", perms: admin.perms || [], name: admin.email.split("@")[0], sid };
   const user = db.users.find(u => u.email === s.email);
@@ -160,7 +160,7 @@ const server = http.createServer((req, res) => {
         const email = str(b.email, 100).toLowerCase();
         const password = String(b.password || "");
         if (!name || !isValidEmail(email)) return send(400, { error: "Enter a valid name and email address." });
-        if (isCompany(email)) return send(400, { error: "@zentrocloud.in emails are reserved for staff." });
+        if (isCompany(email)) return send(400, { error: "@zentrocloud.in addresses are restricted." });
         if (password.length < 6) return send(400, { error: "Password must be at least 6 characters." });
         if (db.users.some(u => u.email === email) || db.admins.some(a => a.email === email) || email === EMAIL) {
           return send(400, { error: "An account with this email already exists." });
@@ -221,7 +221,7 @@ const server = http.createServer((req, res) => {
       if (route === "POST /api/orders") {
         if (limited("o" + ip, 10)) return send(429, { error: "Too many orders. Try again later." });
         const isCustom = b.type === "Custom Request";
-        const plan = isCustom ? { name: str(b.plan || "Custom Soft-Host", 60), price: 0 } : PLANS[b.type]?.list.find(p => p.name === b.plan);
+        const plan = isCustom ? { name: str(b.plan || "Custom Plan", 60), price: 0 } : PLANS[b.type]?.list.find(p => p.name === b.plan);
         const discord = str(b.discord, 80);
         const utr = str(b.utr || (isCustom ? "CUSTOM" : ""), 80);
         const notes = str(b.notes, 400);
@@ -247,7 +247,7 @@ const server = http.createServer((req, res) => {
       }
 
       const can = p => (me.role === "superadmin" || me.role === "admin") && me.perms.includes(p);
-      const no = () => send(403, { error: "You don't have permission for that." });
+      const no = () => send(403, { error: "Access denied." });
 
       if (route === "POST /api/site") {
         if (!can("settings")) return no();

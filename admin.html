@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zentrocloud Admin Panel</title>
+  <title>Zentrocloud Admin</title>
   <link rel="icon" href="logo.png" onerror="this.href='logo.webp'">
   <link rel="stylesheet" href="admin.css">
 </head>
@@ -25,7 +25,6 @@
     <section id="loginWrap">
       <form id="login" class="glass box">
         <h2>Admin Sign In</h2>
-        <p class="muted">Use your @zentrocloud.in staff account or the .env admin credentials.</p>
         <input name="email" type="email" placeholder="admin@zentrocloud.in" required>
         <input name="password" type="password" placeholder="Password" required>
         <button type="submit">Sign in</button>
@@ -36,7 +35,7 @@
       <div class="stats">
         <div class="glass stat"><span class="muted">Orders / Requests</span><b id="stOrders">0</b></div>
         <div class="glass stat"><span class="muted">Pending</span><b id="stPending">0</b></div>
-        <div class="glass stat"><span class="muted">Registered Customers</span><b id="stUsers">0</b></div>
+        <div class="glass stat"><span class="muted">Accounts</span><b id="stUsers">0</b></div>
       </div>
 
       <nav id="side" class="glass"></nav>
@@ -59,7 +58,7 @@
       </section>
 
       <section id="admins" hidden>
-        <h2>Manage Staff Admins</h2>
+        <h2>Manage Admins</h2>
         <form id="add" class="glass box">
           <input name="email" type="email" placeholder="name@zentrocloud.in" pattern="[^@]+@zentrocloud\.in" required>
           <input name="password" type="password" placeholder="Password (8+ characters)" required>
@@ -75,9 +74,9 @@
       </section>
 
       <section id="settings" hidden>
-        <h2>Site &amp; Holiday Settings</h2>
+        <h2>Site Settings</h2>
         <form id="site" class="glass box">
-          <label><input type="checkbox" name="xmas"> Enable subtle Christmas snowfall (auto-expires Dec 27)</label>
+          <label><input type="checkbox" name="xmas"> Subtle Christmas snowfall (until Dec 27)</label>
           <label>Hero background image URL<input name="hero" type="url" placeholder="https://..."></label>
           <label>Gallery image URLs (one per line, max 6)<textarea name="images" rows="5"></textarea></label>
           <button type="submit">Save settings</button>

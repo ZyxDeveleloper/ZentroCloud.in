@@ -40,7 +40,7 @@ function openAuth(mode = "login", message = "") {
   $("#tabSignup").classList.toggle("on", mode === "signup");
   $("#authName").hidden = mode !== "signup";
   $("#authName").required = mode === "signup";
-  $("#authTitle").textContent = mode === "login" ? "Sign in to Zentrocloud" : "Create Customer Account";
+  $("#authTitle").textContent = mode === "login" ? "Sign in to Zentrocloud" : "Create Account";
   $("#authSubmit").textContent = mode === "login" ? "Sign in" : "Create account";
   $("#authMsg").textContent = message;
   $("#authDialog").showModal();
@@ -81,7 +81,7 @@ $("#myOrdersBtn").onclick = async () => {
   const list = $("#myOrdersList");
   list.innerHTML = (me.myOrders || []).length
     ? me.myOrders.map(o => `<div class="order-item"><b>${o.id} — ${o.type} (${o.plan})</b><br>Status: ${o.status} | Price: ${o.price ? "₹" + o.price : "Custom"}</div>`).join("")
-    : `<p class="muted">You haven't submitted any orders or requests yet.</p>`;
+    : `<p class="muted">No orders yet.</p>`;
   $("#ordersDialog").showModal();
 };
 
@@ -89,7 +89,7 @@ function show(type) {
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.textContent === type));
   $("#note").textContent = PLANS[type].note;
   $("#grid").innerHTML = PLANS[type].list.map((p, i) => `
-    <article class="glass card ${i === 2 ? "hot" : ""}">
+    <article class="glass card tilt ${i === 2 ? "hot" : ""}">
       <h3>${p.name}</h3>
       <p class="price">₹${p.price}<small> /month</small></p>
       <ul>${p.specs.map(s => `<li>${s}</li>`).join("")}</ul>
@@ -108,19 +108,59 @@ Object.keys(PLANS).forEach(t => {
 });
 show("Minecraft");
 
+// Pointer glow & subtle 3D tilt on cards
+addEventListener("pointermove", e => {
+  const c = e.target.closest(".tilt");
+  if (!c) return;
+  const r = c.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const y = (e.clientY - r.top) / r.height;
+  c.style.setProperty("--x", (x * 100) + "%");
+  c.style.setProperty("--y", (y * 100) + "%");
+  c.style.transform = `perspective(760px) rotateX(${(0.5 - y) * 5}deg) rotateY(${(x - 0.5) * 5}deg) translateY(-2px)`;
+});
+addEventListener("pointerout", e => {
+  const c = e.target.closest(".tilt");
+  if (c && !c.contains(e.relatedTarget)) c.style.transform = "";
+});
+
+// Subtle background starfield particles
+const cv = $("#particles"), ctx = cv.getContext("2d");
+const resizeCv = () => { cv.width = innerWidth; cv.height = innerHeight; };
+resizeCv();
+addEventListener("resize", resizeCv);
+const stars = Array.from({ length: 48 }, () => ({
+  x: Math.random(),
+  y: Math.random(),
+  r: 0.7 + Math.random() * 1.4,
+  v: 0.00012 + Math.random() * 0.00022
+}));
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function loop() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = "rgba(148, 214, 255, 0.35)";
+  for (const s of stars) {
+    s.y = (s.y - s.v + 1) % 1;
+    ctx.beginPath();
+    ctx.arc(s.x * cv.width, s.y * cv.height, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (!reduceMotion) requestAnimationFrame(loop);
+})();
+
 async function openCheckout(type, plan, isCustom = false) {
   if (!currentUser) {
-    return openAuth("login", "Please sign in or sign up to submit an order or request.");
+    return openAuth("login", "Sign in or sign up to continue.");
   }
   pick = { type, plan };
-  $("#what").textContent = isCustom ? "Custom / Soft-Host Request" : `${type} ${plan}`;
+  $("#what").textContent = isCustom ? "Custom Request" : `${type} ${plan}`;
   $("#result").textContent = "";
   $("#utrInput").required = !isCustom;
   $("#utrInput").hidden = isCustom;
   $("#checkout").showModal();
   if (isCustom) {
     $("#qr").hidden = true;
-    $("#upi").textContent = "Describe your required RAM, CPU, storage, or software below.";
+    $("#upi").textContent = "Share your desired specs or setup details below.";
     return;
   }
   const p = await fetch("/api/pay").then(r => r.json()).catch(() => ({}));
@@ -135,7 +175,7 @@ $("#grid").addEventListener("click", e => {
   openCheckout($("#tabs .on").textContent, b.dataset.buy, false);
 });
 
-$("#customReqBtn").onclick = () => openCheckout("Custom Request", "Custom Soft-Host", true);
+$("#customReqBtn").onclick = () => openCheckout("Custom Request", "Custom Plan", true);
 
 $("#order").onsubmit = async e => {
   e.preventDefault();
@@ -146,13 +186,14 @@ $("#order").onsubmit = async e => {
     body: JSON.stringify({ ...pick, ...Object.fromEntries(new FormData(e.target)) })
   });
   const d = await r.json();
-  $("#result").textContent = r.ok ? `Order ${d.id} submitted! Track it anytime in My Orders.` : (d.error || "Failed to submit.");
+  $("#result").textContent = r.ok ? `Submitted (${d.id}). Check My Orders anytime.` : (d.error || "Failed to submit.");
   if (r.ok) e.target.reset();
 };
 
 // Panel demo
 let on = false, boot = [];
-const log = t => { const l = $("#log"); l.textContent += "\n" + t; l.scrollTop = l.scrollHeight; };
+const log = t => { const l = $("#log"); l.textContent += "
+" + t; l.scrollTop = l.scrollHeight; };
 function state(s) {
   $("#state").textContent = s;
   $("#dot").className = s;
@@ -196,7 +237,7 @@ fetch("/api/site").then(r => r.json()).then(s => {
   if (s.hero) {
     const h = $(".hero");
     h.classList.add("photo");
-    h.style.backgroundImage = `linear-gradient(rgba(5,9,20,0.72),rgba(5,9,20,0.9)),url("${s.hero}")`;
+    h.style.backgroundImage = `linear-gradient(rgba(4,8,20,0.72),rgba(4,8,20,0.9)),url("${s.hero}")`;
   }
   (s.images || []).forEach(u => {
     const i = new Image();
@@ -207,7 +248,7 @@ fetch("/api/site").then(r => r.json()).then(s => {
   $("#gallery").hidden = !(s.images && s.images.length);
 }).catch(() => {});
 
-for (let i = 0; i < 20; i++) {
+for (let i = 0; i < 18; i++) {
   const f = document.createElement("i");
   f.style.cssText = `left:${Math.random() * 100}%;width:${1.5 + Math.random() * 2}px;aspect-ratio:1;animation-duration:${12 + Math.random() * 12}s;animation-delay:-${Math.random() * 20}s`;
   $("#snow").append(f);

@@ -23,7 +23,7 @@ function renderOrders() {
   $("#list").innerHTML = rows.length ? rows.map(o => `
     <div class="glass box">
       <b>${esc(o.id)} — ${esc(o.type)} ${esc(o.plan)} ${o.price ? "(₹" + o.price + ")" : "(Custom)"}</b>
-      <span class="muted">Customer: ${esc(o.userEmail || "-")} | Discord: ${esc(o.discord)} | Ref: ${esc(o.utr)}</span>
+      <span class="muted">Account: ${esc(o.userEmail || "-")} | Discord: ${esc(o.discord)} | Ref: ${esc(o.utr)}</span>
       ${o.notes ? `<span class="muted">Notes: ${esc(o.notes)}</span>` : ""}
       <select data-id="${esc(o.id)}">
         ${["Pending", "Paid", "Panel sent", "Rejected"].map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}
@@ -50,7 +50,7 @@ async function load() {
   $("#loginWrap").hidden = true;
   $("#dash").hidden = false;
   $("#logoutBtn").hidden = false;
-  $("#msg").textContent = `Signed in as ${me.email} (${me.role})`;
+  $("#msg").textContent = `Signed in as ${me.email}`;
 
   allOrders = me.orders || [];
   $("#stOrders").textContent = allOrders.length;
@@ -71,7 +71,8 @@ async function load() {
     const s = await api("site"), f = $("#site");
     f.xmas.checked = Boolean(s.xmas);
     f.hero.value = s.hero || "";
-    f.images.value = (s.images || []).join("\n");
+    f.images.value = (s.images || []).join("
+");
   }
   renderOrders();
 
@@ -104,7 +105,8 @@ $("#pay").onsubmit = e => { e.preventDefault(); run(async () => {
 }); };
 $("#site").onsubmit = e => { e.preventDefault(); run(async () => {
   const f = e.target;
-  await api("site", { xmas: f.xmas.checked, hero: f.hero.value, images: f.images.value.split("\n") });
+  await api("site", { xmas: f.xmas.checked, hero: f.hero.value, images: f.images.value.split("
+") });
   await load();
   $("#msg").textContent = "Settings saved.";
 }); };
