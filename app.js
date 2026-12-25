@@ -112,13 +112,13 @@ function show(type) {
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.textContent === type));
   $("#note").textContent = PLANS[type].note;
   $("#grid").innerHTML = PLANS[type].list.map((p, i) => `
-    <article class="bento-card plan-card tilt ${i === 2 ? "hot" : ""}">
-      <span class="mono-tag">${type.toLowerCase()}</span>
+    <article class="glass-card plan-card tilt ${i === 2 ? "hot" : ""}">
+      <span class="plan-tag">${type}</span>
       <h3>${p.name}</h3>
       <p class="price">₹${p.price}<small> /month</small></p>
       <ul>${p.specs.map(s => `<li>${s}</li>`).join("")}</ul>
-      <button type="button" class="btn-primary" data-buy="${p.name}">Buy on website</button>
-      <a class="btn-ghost join">Order on Discord</a>
+      <button type="button" class="btn-glow" data-buy="${p.name}">Buy on website</button>
+      <a class="btn-outline join">Order on Discord</a>
     </article>`).join("");
   links();
 }
