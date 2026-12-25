@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zentrocloud admin</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<section><h2>Zentrocloud admin</h2><p id="msg" role="status"></p>
+<form id="login" class="glass box"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button></form></section>
+<section id="orders" hidden><h2>Orders</h2><div id="list"></div></section>
+<section id="payments" hidden><h2>Payment QR</h2><form id="pay" class="glass box"><input name="upi" placeholder="UPI ID"><input name="file" type="file" accept="image/png,image/jpeg,image/webp"><button>Save payment details</button></form></section>
+<section id="admins" hidden><h2>Admins</h2><form id="add" class="glass box"><input name="email" type="email" placeholder="name@zentrocloud.in" pattern="[^@]+@zentrocloud\.in" required><input name="password" type="password" placeholder="Password (8+ characters)" required>
+<label><input type="checkbox" name="perms" value="orders"> Orders</label><label><input type="checkbox" name="perms" value="payments"> Payment QR</label><label><input type="checkbox" name="perms" value="admins"> Manage admins</label><button>Create admin</button></form><div id="people"></div></section>
+</main><script src="admin.js"></script></body></html>

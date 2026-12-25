@@ -9,3 +9,4 @@ const PLANS = {
   "Intel VPS": {note:"Intel Platinum 8269CY. Extra IPv4: ₹180.", list:vps([150,200,450,600,800])},
   "AMD VPS":   {note:"AMD EPYC 9 series. Extra IPv4: ₹180.", list:vps([200,400,650,800,1200])}
 };
+if(typeof module!=="undefined") module.exports=PLANS;

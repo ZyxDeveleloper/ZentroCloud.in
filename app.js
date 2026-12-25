@@ -5,7 +5,7 @@ function show(type){
   $("#grid").innerHTML = PLANS[type].list.map((p,i)=>`<article class="glass card" style="--i:${i}"><h3>${p.name}</h3>
     <p class="price">₹${p.price}<small>${type==="Minecraft"?"":" /month"}</small></p>
     <ul>${p.specs.map(s=>`<li>${s}</li>`).join("")}</ul>
-    <a class="btn join">Order ${p.name}</a></article>`).join("");
+    <button class="btn" data-buy="${p.name}">Buy on website</button><a class="btn join">Order on Discord</a></article>`).join("");
   links();
 }
 function links(){ $$(".join").forEach(a=>{ a.href = DISCORD || "#plans"; }); }
@@ -51,3 +51,22 @@ $("#cmd").onkeydown=e=>{
   log(c==="help"?"Commands: help, list, say <message>": c==="list"?"There are 0 players online.": c.startsWith("say ")?"[Server] "+c.slice(4):"Unknown command.");
 };
 setInterval(()=>{ if(on){ $("#cpu").textContent=(8+Math.random()*20|0)+"%"; $("#ram").textContent=(1.8+Math.random()*.4).toFixed(1)+" GB"; } },1200);
+
+// website checkout
+let pick;
+$("#grid").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-buy]"); if(!b) return;
+  pick={type:$("#tabs .on").textContent, plan:b.dataset.buy};
+  $("#what").textContent=pick.type+" "+pick.plan; $("#result").textContent="";
+  $("#checkout").showModal();
+  const p=await fetch("/api/pay").then(r=>r.json()).catch(()=>({}));
+  $("#qr").hidden=!p.qr; if(p.qr) $("#qr").src=p.qr;
+  $("#upi").textContent=p.upi?"UPI ID: "+p.upi:p.qr?"":"Website payment isn't set up yet. Please order on Discord.";
+});
+$("#order").onsubmit=async e=>{
+  e.preventDefault();
+  const r=await fetch("/api/orders",{method:"POST",body:JSON.stringify({...pick,...Object.fromEntries(new FormData(e.target))})});
+  const d=await r.json();
+  $("#result").textContent=r.ok?"Order "+d.id+" received. Staff will check the payment and message you on Discord.":d.error;
+  if(r.ok) e.target.reset();
+};

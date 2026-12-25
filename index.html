@@ -36,6 +36,8 @@
     <article class="glass"><h3>Order on Discord</h3><p>Open a ticket, pick a plan and our team takes it from there.</p></article>
   </div>
 </section>
+<section><h2>Built for your community</h2><div class="why"><article class="glass"><h3>Survival SMPs</h3><p>Give your friends a world that stays online after you log off.</p></article><article class="glass"><h3>Plugin servers</h3><p>Pick a plan with more RAM as your plugin list and player count grow.</p></article><article class="glass"><h3>Bedrock and Java</h3><p>Host for players on phones, consoles or PC.</p></article><article class="glass"><h3>Your own VPS</h3><p>Run bots, websites or game servers on a machine with its own IPv4.</p></article><article class="glass"><h3>Clear pricing</h3><p>Every plan shows its price in rupees before you order.</p></article><article class="glass"><h3>Real people</h3><p>Staff check each order and hand over your server.</p></article></div></section>
+<section><h2>From order to online</h2><div class="why"><article class="glass"><h3>1. Choose</h3><p>Compare Minecraft, Intel and AMD plans.</p></article><article class="glass"><h3>2. Pay</h3><p>Scan the UPI QR and note the reference number, or open a Discord ticket.</p></article><article class="glass"><h3>3. Play</h3><p>Once staff confirm payment, you get your panel or VPS details.</p></article></div></section>
 <section id="demo">
   <h2>Try the game panel</h2>
   <p>A Pterodactyl-style demo. Nothing here controls a real server.</p>
@@ -50,11 +52,13 @@
 </section>
 <section>
   <h2>Questions</h2>
-  <details class="glass"><summary>How do I order?</summary><p>Open a ticket on our Discord and tell us the plan name.</p></details>
+  <details class="glass"><summary>How do I order?</summary><p>Buy on this website with UPI, or open a ticket on our Discord.</p></details>
   <details class="glass"><summary>Do you support Bedrock?</summary><p>Yes, Minecraft Java and Bedrock are both supported.</p></details>
   <details class="glass"><summary>Can I add another IPv4 to a VPS?</summary><p>Yes, for ₹180. Ask in your ticket.</p></details>
 </section>
 </main>
+<dialog id="checkout" class="glass box"><h3>Order <span id="what"></span></h3><img id="qr" alt="UPI payment QR" width="220" hidden><p id="upi"></p>
+<form id="order" class="box"><input name="discord" placeholder="Discord username" required><input name="utr" placeholder="UPI reference number" required><button>Submit order</button></form><p id="result" role="status"></p><form method="dialog"><button>Close</button></form></dialog>
 <footer>© 2026 Zentrocloud.in</footer>
 <script src="pricing.js"></script><script src="app.js"></script>
 </body>
