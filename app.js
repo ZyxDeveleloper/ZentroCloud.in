@@ -75,7 +75,10 @@ $("#order").onsubmit=async e=>{
 links();
 $("#menu").onclick=()=>$("header nav").classList.toggle("open");
 $$("header nav a").forEach(a=>a.addEventListener("click",()=>$("header nav").classList.remove("open")));
-let off=false; try{off=localStorage.getItem("xmas")==="off";}catch{}
-document.body.classList.toggle("xmas",!off);
-$("#xmas").onclick=()=>{ const on=document.body.classList.toggle("xmas"); try{localStorage.setItem("xmas",on?"on":"off");}catch{} };
-for(let i=0;i<60;i++){ const f=document.createElement("i"); f.textContent="❄"; f.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*15}s`; $("#snow").append(f); }
+fetch("/api/site").then(r=>r.json()).then(s=>{
+  document.body.classList.toggle("xmas",s.xmas);
+  if(s.hero){ const h=$(".hero"); h.classList.add("photo"); h.style.backgroundImage=`linear-gradient(#050a1ab3,#050a1af2),url("${s.hero}")`; }
+  s.images.forEach(u=>{ const i=new Image(); i.src=u; i.alt="Server screenshot"; $("#shots").append(i); });
+  $("#gallery").hidden=!s.images.length;
+});
+for(let i=0;i<35;i++){ const f=document.createElement("i"); f.style.cssText=`left:${Math.random()*100}%;width:${2+Math.random()*3}px;aspect-ratio:1;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*18}s`; $("#snow").append(f); }

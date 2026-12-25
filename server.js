@@ -15,7 +15,7 @@ async function init(){
   await pool.query("INSERT INTO store VALUES (1,$1) ON CONFLICT (id) DO NOTHING",[JSON.stringify(db)]);
   db=(await pool.query("SELECT data FROM store WHERE id=1")).rows[0].data;
 }
-const PERMS=["orders","payments","admins"], sessions=new Map(), hits=new Map();
+const PERMS=["orders","payments","admins","settings"], sessions=new Map(), hits=new Map();
 const hash=(p,salt)=>crypto.scryptSync(p,salt,32).toString("hex");
 const same=(a,b)=>crypto.timingSafeEqual(crypto.createHash("sha256").update(a).digest(),crypto.createHash("sha256").update(b).digest());
 const limited=(key,max)=>{const now=Date.now(), a=(hits.get(key)||[]).filter(t=>now-t<6e5); a.push(now); hits.set(key,a); return a.length>max;};
@@ -29,7 +29,7 @@ function who(req){
   if(s.email===EMAIL) return {email:EMAIL,perms:PERMS};
   return db.admins.find(a=>a.email===s.email)||null;
 }
-const files={"index.html":"text/html","style.css":"text/css","app.js":"text/javascript","pricing.js":"text/javascript","admin.html":"text/html","admin.js":"text/javascript","logo.webp":"image/webp","scene.svg":"image/svg+xml"};
+const files={"index.html":"text/html","style.css":"text/css","app.js":"text/javascript","pricing.js":"text/javascript","admin.html":"text/html","admin.js":"text/javascript","logo.webp":"image/webp","admin.css":"text/css"};
 const server=http.createServer((req,res)=>{
   const url=req.url.split("?")[0];
   const send=(code,obj,head={})=>{res.writeHead(code,{"Content-Type":"application/json",...head}); res.end(JSON.stringify(obj));};
@@ -44,6 +44,7 @@ const server=http.createServer((req,res)=>{
     const b=raw?JSON.parse(raw):{}, str=(v,n=80)=>String(v||"").trim().slice(0,n);
     const ip=String(req.headers["x-forwarded-for"]||req.socket.remoteAddress).split(",").pop().trim();
     const route=req.method+" "+url;
+    if(route==="GET /api/site") return send(200,db.site||{xmas:true,hero:"",images:[]});
     if(route==="GET /api/pay") return send(200,db.pay);
     if(route==="POST /api/orders"){
       if(limited("o"+ip,5)) return send(429,{error:"Too many orders. Try again later."});
@@ -64,6 +65,12 @@ const server=http.createServer((req,res)=>{
     const can=p=>me.perms.includes(p), no=()=>send(403,{error:"You don't have access to that."});
     if(route==="GET /api/me") return send(200,{email:me.email,perms:me.perms,
       orders:can("orders")?db.orders:[], admins:can("admins")?db.admins.map(a=>({email:a.email,perms:a.perms})):[]});
+    if(route==="POST /api/site"){
+      if(!can("settings")) return no();
+      const link=v=>{const u=str(v,500); return /^https:\/\/[^\s"'<>()\\]+$/.test(u)?u:"";};
+      db.site={xmas:!!b.xmas,hero:link(b.hero),images:(Array.isArray(b.images)?b.images:[]).map(link).filter(Boolean).slice(0,6)};
+      await save(); return send(200,db.site);
+    }
     if(route==="POST /api/status"){
       if(!can("orders")) return no();
       const o=db.orders.find(x=>x.id===b.id);
