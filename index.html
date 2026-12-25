@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zentrocloud: Minecraft and VPS hosting in India</title>
 <link rel="icon" href="logo.webp">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
-<header class="glass"><a class="brand" href="#"><img src="logo.webp" alt="">Zentrocloud</a>
-<nav><a href="#plans">Plans</a><a href="#demo">Panel demo</a><a class="join">Discord</a></nav></header>
+<div id="lights" aria-hidden="true"></div><div id="snow" aria-hidden="true"></div>
+<header><a class="brand" href="#"><img src="logo.webp" alt="">Zentrocloud</a><button id="menu" aria-label="Menu">☰</button>
+<nav><a href="#plans">Plans</a><a href="#features">Features</a><a href="#demo">Panel</a><a href="#faq">FAQ</a><button id="xmas">🎄 Theme</button><a class="btn main join">Discord</a></nav></header>
 <main>
 <section class="hero">
-  <img class="float" src="logo.webp" alt="Zentrocloud logo">
-  <h1>Your server, riding the cloud.</h1>
-  <p>Minecraft and VPS hosting from ₹25 a month.</p>
-  <p><a class="btn main" href="#plans">See plans</a> <a class="btn" href="#demo">Try the panel</a></p>
+ <p class="pill">🎅 Merry Christmas from Zentrocloud</p>
+ <h1>Best Minecraft Hosting <span>in India</span></h1>
+ <p class="lead">Play with friends on Indian servers powered by AMD Ryzen 9, with NVMe storage and 99.99% uptime.</p>
+ <p class="from">Plans from <b>₹25</b> /mo</p>
+ <div class="cta"><a class="btn main" href="#plans">Get started →</a><a class="btn" href="#demo">View the panel</a></div>
+ <img class="scene" src="scene.svg" alt="Snowy block island with a Christmas tree">
 </section>
-<section class="stats">
-  <div class="glass"><b>99.99%</b>uptime</div><div class="glass"><b>₹25</b>starting price</div>
-  <div class="glass"><b>64 GB</b>largest plans</div><div class="glass"><b>India</b>Minecraft location</div>
-</section>
+<div class="ticker" aria-hidden="true"><p>⛏️ Ryzen 9 ❄️ NVMe SSD 🎮 Java and Bedrock 🇮🇳 Indian location 💳 UPI 🖥️ Intel and EPYC VPS ⛏️ Ryzen 9 ❄️ NVMe SSD 🎮 Java and Bedrock 🇮🇳 Indian location</p></div>
+<section id="features"><h2>Our services</h2><div class="why"><article class="glass"><i>⛏️</i><h3>Minecraft hosting</h3><p>Java and Bedrock on Ryzen 9, from ₹25 a month.</p></article><article class="glass"><i>🖥️</i><h3>Intel VPS</h3><p>Platinum 8269CY with a dedicated IPv4, from ₹150 a month.</p></article><article class="glass"><i>🚀</i><h3>AMD VPS</h3><p>EPYC 9 series with a dedicated IPv4, from ₹200 a month.</p></article></div></section>
 <section id="plans">
   <h2>Choose your plan</h2>
   <div id="tabs"></div><p id="note"></p><div id="grid"></div>
@@ -51,7 +52,7 @@
   </div>
 </section>
 <section>
-  <h2>Questions</h2>
+  <h2 id="faq">Questions</h2><details class="glass"><summary>Which Minecraft plan should I pick?</summary><p>For a few friends, start with 2 to 4 GB. For plugins and more players, try 6 to 8 GB. For modpacks, choose 12 GB or more.</p></details>
   <details class="glass"><summary>How do I order?</summary><p>Buy on this website with UPI, or open a ticket on our Discord.</p></details>
   <details class="glass"><summary>Do you support Bedrock?</summary><p>Yes, Minecraft Java and Bedrock are both supported.</p></details>
   <details class="glass"><summary>Can I add another IPv4 to a VPS?</summary><p>Yes, for ₹180. Ask in your ticket.</p></details>
@@ -59,6 +60,7 @@
 </main>
 <dialog id="checkout" class="glass box"><h3>Order <span id="what"></span></h3><img id="qr" alt="UPI payment QR" width="220" hidden><p id="upi"></p>
 <form id="order" class="box"><input name="discord" placeholder="Discord username" required><input name="utr" placeholder="UPI reference number" required><button>Submit order</button></form><p id="result" role="status"></p><form method="dialog"><button>Close</button></form></dialog>
+<a class="float join" aria-label="Join our Discord">💬</a>
 <footer>© 2026 Zentrocloud.in</footer>
 <script src="pricing.js"></script><script src="app.js"></script>
 </body>

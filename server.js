@@ -29,7 +29,7 @@ function who(req){
   if(s.email===EMAIL) return {email:EMAIL,perms:PERMS};
   return db.admins.find(a=>a.email===s.email)||null;
 }
-const files={"index.html":"text/html","style.css":"text/css","app.js":"text/javascript","pricing.js":"text/javascript","admin.html":"text/html","admin.js":"text/javascript","logo.webp":"image/webp"};
+const files={"index.html":"text/html","style.css":"text/css","app.js":"text/javascript","pricing.js":"text/javascript","admin.html":"text/html","admin.js":"text/javascript","logo.webp":"image/webp","scene.svg":"image/svg+xml"};
 const server=http.createServer((req,res)=>{
   const url=req.url.split("?")[0];
   const send=(code,obj,head={})=>{res.writeHead(code,{"Content-Type":"application/json",...head}); res.end(JSON.stringify(obj));};

@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s)
 function show(type){
   $$("#tabs button").forEach(b=>b.classList.toggle("on", b.textContent===type));
   $("#note").textContent = PLANS[type].note;
-  $("#grid").innerHTML = PLANS[type].list.map((p,i)=>`<article class="glass card" style="--i:${i}"><h3>${p.name}</h3>
+  $("#grid").innerHTML = PLANS[type].list.map((p,i)=>`<article class="glass card ${i===2?"hot":""}" style="--i:${i}"><h3>${p.name}</h3>
     <p class="price">₹${p.price}<small>${type==="Minecraft"?"":" /month"}</small></p>
     <ul>${p.specs.map(s=>`<li>${s}</li>`).join("")}</ul>
     <button class="btn" data-buy="${p.name}">Buy on website</button><a class="btn join">Order on Discord</a></article>`).join("");
@@ -70,3 +70,12 @@ $("#order").onsubmit=async e=>{
   $("#result").textContent=r.ok?"Order "+d.id+" received. Staff will check the payment and message you on Discord.":d.error;
   if(r.ok) e.target.reset();
 };
+
+// menu and Christmas theme (on by default)
+links();
+$("#menu").onclick=()=>$("header nav").classList.toggle("open");
+$$("header nav a").forEach(a=>a.addEventListener("click",()=>$("header nav").classList.remove("open")));
+let off=false; try{off=localStorage.getItem("xmas")==="off";}catch{}
+document.body.classList.toggle("xmas",!off);
+$("#xmas").onclick=()=>{ const on=document.body.classList.toggle("xmas"); try{localStorage.setItem("xmas",on?"on":"off");}catch{} };
+for(let i=0;i<60;i++){ const f=document.createElement("i"); f.textContent="❄"; f.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*15}s`; $("#snow").append(f); }
