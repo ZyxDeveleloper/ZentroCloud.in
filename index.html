@@ -18,15 +18,15 @@
       <img src="logo.png" onerror="this.onerror=null;this.src='logo.webp'" alt="Zentrocloud">
       <span>Zentrocloud</span>
     </a>
-    <button id="menu" aria-label="Menu">☰</button>
+    <button id="menu" type="button" aria-label="Menu">☰</button>
     <nav>
       <a href="#plans">Plans</a>
       <a href="#features">Features</a>
       <a href="#demo">Panel</a>
       <a href="#faq">FAQ</a>
       <a id="adminLink" href="/admin" class="nav-admin" hidden>Admin Panel</a>
-      <button id="myOrdersBtn" class="nav-btn" hidden>My Orders</button>
-      <button id="authBtn" class="btn main">Sign in</button>
+      <button id="myOrdersBtn" type="button" class="nav-btn" hidden>My Orders</button>
+      <button id="authBtn" type="button" class="btn main">Sign in</button>
     </nav>
   </header>
 
@@ -42,7 +42,7 @@
         </div>
         <div class="cta">
           <a class="btn main" href="#plans">Explore Plans →</a>
-          <button class="btn" id="customReqBtn">Custom Request</button>
+          <button type="button" class="btn" id="customReqBtn">Custom Request</button>
         </div>
       </div>
       <div class="hero-art">
@@ -105,9 +105,9 @@
         <div class="bar">
           <span><i id="dot"></i> <b>survival-smp</b> <span id="state">Offline</span></span>
           <span>
-            <button data-a="start">Start</button>
-            <button data-a="restart">Restart</button>
-            <button data-a="stop">Stop</button>
+            <button type="button" data-a="start">Start</button>
+            <button type="button" data-a="restart">Restart</button>
+            <button type="button" data-a="stop">Stop</button>
           </span>
         </div>
         <div class="meters">
@@ -116,8 +116,8 @@
           <div>Disk <b>2.1 GB</b></div>
         </div>
         <div class="views">
-          <button data-v="console" class="on">Console</button>
-          <button data-v="files">Files</button>
+          <button type="button" data-v="console" class="on">Console</button>
+          <button type="button" data-v="files">Files</button>
         </div>
         <div id="console">
           <pre id="log">Press Start to boot the server.</pre>
@@ -168,7 +168,7 @@
       <button type="submit" class="btn main" id="authSubmit">Sign in</button>
     </form>
     <p id="authMsg" role="status"></p>
-    <form method="dialog"><button class="btn ghost">Close</button></form>
+    <button type="button" class="btn ghost" data-close-dialog="authDialog">Close</button>
   </dialog>
 
   <dialog id="checkout" class="glass dialog-box">
@@ -182,13 +182,13 @@
       <button type="submit" class="btn main">Submit order</button>
     </form>
     <p id="result" role="status"></p>
-    <form method="dialog"><button class="btn ghost">Close</button></form>
+    <button type="button" class="btn ghost" data-close-dialog="checkout">Close</button>
   </dialog>
 
   <dialog id="ordersDialog" class="glass dialog-box">
     <h3>My Orders</h3>
     <div id="myOrdersList" class="orders-list"></div>
-    <form method="dialog"><button class="btn ghost">Close</button></form>
+    <button type="button" class="btn ghost" data-close-dialog="ordersDialog">Close</button>
   </dialog>
 
   <a class="float join" aria-label="Join our Discord">💬</a>

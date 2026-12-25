@@ -3,6 +3,29 @@ let currentUser = null;
 let authMode = "login";
 let pick = null;
 
+function openModal(dialogEl) {
+  if (!dialogEl) return;
+  if (typeof dialogEl.showModal === "function") {
+    if (!dialogEl.open) dialogEl.showModal();
+  } else {
+    dialogEl.setAttribute("open", "");
+  }
+}
+
+function closeModal(dialogEl) {
+  if (!dialogEl) return;
+  if (typeof dialogEl.close === "function") {
+    if (dialogEl.open) dialogEl.close();
+  } else {
+    dialogEl.removeAttribute("open");
+  }
+}
+
+document.addEventListener("click", e => {
+  const closeBtn = e.target.closest("[data-close-dialog]");
+  if (closeBtn) closeModal($("#" + closeBtn.dataset.closeDialog));
+});
+
 function renderAuthState() {
   const authBtn = $("#authBtn");
   const adminLink = $("#adminLink");
@@ -43,7 +66,7 @@ function openAuth(mode = "login", message = "") {
   $("#authTitle").textContent = mode === "login" ? "Sign in to Zentrocloud" : "Create Account";
   $("#authSubmit").textContent = mode === "login" ? "Sign in" : "Create account";
   $("#authMsg").textContent = message;
-  $("#authDialog").showModal();
+  openModal($("#authDialog"));
 }
 
 $("#tabLogin").onclick = () => openAuth("login");
@@ -71,7 +94,7 @@ $("#authForm").onsubmit = async e => {
   const d = await r.json();
   if (!r.ok) { $("#authMsg").textContent = d.error || "Authentication failed."; return; }
   await fetchMe();
-  $("#authDialog").close();
+  closeModal($("#authDialog"));
   e.target.reset();
 };
 
@@ -82,7 +105,7 @@ $("#myOrdersBtn").onclick = async () => {
   list.innerHTML = (me.myOrders || []).length
     ? me.myOrders.map(o => `<div class="order-item"><b>${o.id} — ${o.type} (${o.plan})</b><br>Status: ${o.status} | Price: ${o.price ? "₹" + o.price : "Custom"}</div>`).join("")
     : `<p class="muted">No orders yet.</p>`;
-  $("#ordersDialog").showModal();
+  openModal($("#ordersDialog"));
 };
 
 function show(type) {
@@ -93,7 +116,7 @@ function show(type) {
       <h3>${p.name}</h3>
       <p class="price">₹${p.price}<small> /month</small></p>
       <ul>${p.specs.map(s => `<li>${s}</li>`).join("")}</ul>
-      <button class="btn" data-buy="${p.name}">Buy on website</button>
+      <button type="button" class="btn" data-buy="${p.name}">Buy on website</button>
       <a class="btn join">Order on Discord</a>
     </article>`).join("");
   links();
@@ -102,6 +125,7 @@ function show(type) {
 function links() { $$(".join").forEach(a => { a.href = DISCORD || "#plans"; }); }
 Object.keys(PLANS).forEach(t => {
   const b = document.createElement("button");
+  b.type = "button";
   b.textContent = t;
   b.onclick = () => show(t);
   $("#tabs").append(b);
@@ -157,7 +181,7 @@ async function openCheckout(type, plan, isCustom = false) {
   $("#result").textContent = "";
   $("#utrInput").required = !isCustom;
   $("#utrInput").hidden = isCustom;
-  $("#checkout").showModal();
+  openModal($("#checkout"));
   if (isCustom) {
     $("#qr").hidden = true;
     $("#upi").textContent = "Share your desired specs or setup details below.";
@@ -172,7 +196,7 @@ async function openCheckout(type, plan, isCustom = false) {
 $("#grid").addEventListener("click", e => {
   const b = e.target.closest("[data-buy]");
   if (!b) return;
-  openCheckout($("#tabs .on").textContent, b.dataset.buy, false);
+  openCheckout($("#tabs .on")?.textContent || "Minecraft", b.dataset.buy, false);
 });
 
 $("#customReqBtn").onclick = () => openCheckout("Custom Request", "Custom Plan", true);

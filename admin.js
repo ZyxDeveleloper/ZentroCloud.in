@@ -63,7 +63,7 @@ async function load() {
     document.querySelectorAll("#side button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
   };
   const current = $("#side .on")?.dataset.p || me.perms[0];
-  $("#side").innerHTML = me.perms.map(p => `<button data-p="${p}">${names[p]}</button>`).join("");
+  $("#side").innerHTML = me.perms.map(p => `<button type="button" data-p="${p}">${names[p]}</button>`).join("");
   document.querySelectorAll("#side button").forEach(b => b.onclick = () => open(b.dataset.p));
   if (current) open(current);
 
@@ -79,7 +79,7 @@ async function load() {
   $("#people").innerHTML = (me.admins || []).map(a => `
     <div class="glass box">
       <span>${esc(a.email)} — ${esc((a.perms || []).join(", ") || "no permissions")}</span>
-      <button data-e="${esc(a.email)}" class="ghost">Remove</button>
+      <button type="button" data-e="${esc(a.email)}" class="ghost">Remove</button>
     </div>`).join("");
 
   document.querySelectorAll("[data-e]").forEach(b => {
